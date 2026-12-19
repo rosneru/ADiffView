@@ -45,9 +45,11 @@ public:
 
 
   /**
-   * Set the diff document to be displayed in DiffWindow.
+   * Set the diff document to be displayed in DiffWindow. With 
+   * `preserveTextPos = true` the document rendering starts at the same top line
+   * as the one currently opened one.
    */
-  bool setDocument(DiffDocument* pDiffDocument);
+  bool setDocument(DiffDocument* pDiffDocument, bool preserveTextPos=false);
 
   /**
    * Sets the given tabulator size and redraws the document if

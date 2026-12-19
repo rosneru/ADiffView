@@ -5,6 +5,7 @@
 #endif
 
 #include <stdio.h>
+#include <string.h>
 
 #include "MenuDiffWindow.h"
 
@@ -25,6 +26,7 @@ MenuDiffWindow::MenuDiffWindow(CommandBase* pCmdOpenFilesWindow,
                                CommandBase* pCmdTabWidth4,
                                CommandBase* pCmdTabWidth8,
                                CommandBase* pCmdTabWidthCustom,
+                               CommandBase* pCmdToggleLineNumbers,
                                const ADiffViewArgs& args)
   :   m_pCmdCopySelection(pCmdCopySelection),
       m_pCmdFindNext(pCmdFindNext),
@@ -44,11 +46,19 @@ MenuDiffWindow::MenuDiffWindow(CommandBase* pCmdOpenFilesWindow,
   {
     isCustomCheckedValue = CHECKED;
   }
+  const bool isCustomTabWidthUsed = (isCustomCheckedValue == CHECKED);
 
   is2CheckedValue = is2CheckedValue|CHECKIT|MENUTOGGLE;
   is4CheckedValue = is4CheckedValue|CHECKIT|MENUTOGGLE;
   is8CheckedValue = is8CheckedValue|CHECKIT|MENUTOGGLE;
   isCustomCheckedValue = isCustomCheckedValue|CHECKIT|MENUTOGGLE;
+
+  // Set the current value for the 'View/Line numbers' item
+  UWORD isLineNumbersValue = CHECKIT|MENUTOGGLE;
+  if(args.isShowLineNumbers())
+  {
+    isLineNumbersValue |= CHECKED;
+  }
 
   // The finalizing NewMenu entry will be added separately
   struct NewMenu newMenuFinalizingTag = {NM_END, NULL, 0 , 0, 0, 0};
@@ -81,25 +91,33 @@ MenuDiffWindow::MenuDiffWindow(CommandBase* pCmdOpenFilesWindow,
     {     NM_SUB,    "4",                       0, is4CheckedValue,      ~2, pCmdTabWidth4 },
     {     NM_SUB,    "8",                       0, is8CheckedValue,      ~4, pCmdTabWidth8 },
     {     NM_SUB,    (STRPTR)m_CustomTabWidth,  0, isCustomCheckedValue, ~8, pCmdTabWidthCustom },
+    {   NM_ITEM,    NM_BARLABEL,                0 , 0, 0, 0 },
+    {   NM_ITEM,     "Line numbers",            0, isLineNumbersValue,    0, pCmdToggleLineNumbers },
     newMenuFinalizingTag
   };
 
   // Get size of the array of NewMenu structs
   size_t numNewMenuItems = sizeof(newMenu) / sizeof(newMenu[0]);
 
-  /** When the custom value is not checked at menu creation time
-   * (Application start) then it is not used and the appropriate field
-   * is not needed. It is removed from the NewMenu array by setting the
-   * NewMenu finalizing line into this array item. 
-   *
-   * NOTE: This is a dirty hack as it won't work when items are added
-   * below the m_CustomTabWidth line.
-   * 
-   * TODO: Find a better solution.
+  /** When the "Tabulator width"/custom value is not checked at menu creation
+   * time (Application start) then it is not used and the appropriate field is
+   * not needed. It is removed from the NewMenu array by looking up the entry by
+   * its label and moving all following entries (including the finalizing one)
+   * one position up.
    */
-  if(isCustomCheckedValue != CHECKED)
+  if(!isCustomTabWidthUsed)
   {
-    newMenu[numNewMenuItems - 2] = newMenuFinalizingTag;
+    for(size_t i = 0; i < numNewMenuItems; i++)
+    {
+      if(newMenu[i].nm_Label == (STRPTR)m_CustomTabWidth)
+      {
+        // Shift all following entries (incl. the finalizing one) up by one
+        memmove(&newMenu[i],
+                &newMenu[i + 1],
+                (numNewMenuItems - i - 1) * sizeof(newMenu[0]));
+        break;
+      }
+    }
   }
 
   m_pMenu = CreateMenus(newMenu, TAG_DONE);

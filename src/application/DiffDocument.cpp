@@ -26,7 +26,6 @@ DiffDocument::DiffDocument(const char* pLeftFilePath,
                   progress,
                   "Loading left file",
                   pLeftFilePath,
-                  lineNumbersEnabled,
                   ignoreLeadingSpaces,
                   ignoreTrailingSpaces),
     m_RightSrcFile(m_Pool.Header(),
@@ -34,7 +33,6 @@ DiffDocument::DiffDocument(const char* pLeftFilePath,
                    progress,
                    "Loading right file",
                    pRightFilePath,
-                   lineNumbersEnabled,
                    ignoreLeadingSpaces,
                    ignoreTrailingSpaces),
     m_LeftDiffFile(m_LeftSrcFile, m_Pool.Header()),
@@ -165,9 +163,14 @@ const std::list<size_t>& DiffDocument::getDiffIndices() const
 }
 
 
-bool DiffDocument::areLineNumbersEnabled() const
+const bool& DiffDocument::areLineNumbersEnabled() const
 {
   return m_LineNumbersEnabled;
+}
+
+void DiffDocument::setLineNumbersEnabled(bool isEnabled)
+{
+  m_LineNumbersEnabled = isEnabled;
 }
 
 bool DiffDocument::hasLeftFileDateChanged()

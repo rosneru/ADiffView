@@ -23,7 +23,6 @@ public:
                      ProgressReporter& progress,
                      const char* pProgressDescription,
                      const char* pFileName,
-                     bool lineNumbersEnabled,
                      bool ignoreLeadingSpaces,
                      bool ignoreTrailingSpaces);
 

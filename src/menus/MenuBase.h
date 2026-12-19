@@ -74,12 +74,6 @@ public:
   void EnableMenuItem(struct Window* pWindow,
                       APTR pUserDataMenuItemToEnable);
 
-protected:
-  struct Menu* m_pMenu;
-  bool m_IsLayoutDone;
-
-  MenuBase();
-
   /**
    * Browses all menu items trying to find the item with the given
    * userdata
@@ -88,8 +82,15 @@ protected:
    *
    * NOTE At the moment subitems are skipped
    */
-  struct MenuItem* findItemByUserData(APTR pUserDataToFind,
+  struct MenuItem* FindItemByUserData(APTR pUserDataToFind,
                                       WORD& foundMenuNumber);
+
+protected:
+  struct Menu* m_pMenu;
+  bool m_IsLayoutDone;
+
+  MenuBase();
+
 };
 
 #endif

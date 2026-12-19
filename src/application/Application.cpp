@@ -51,6 +51,7 @@ Application::Application(ScreenBase& screen,
                      &m_CmdTabWidth4,
                      &m_CmdTabWidth8,
                      &m_CmdTabWidthCustom,
+                     &m_CmdToggleLineNumbers,
                      args),
     m_FilesWindowMenu(&m_CmdOpenFilesWindow, 
                       &m_CmdAboutRequester, 
@@ -126,6 +127,7 @@ Application::Application(ScreenBase& screen,
     m_CmdTabWidth4(&m_AllWindowsList, 4, m_DiffWindow, m_DiffWorker),
     m_CmdTabWidth8(&m_AllWindowsList, 8, m_DiffWindow, m_DiffWorker),
     m_CmdTabWidthCustom(&m_AllWindowsList, m_Args.getTabSize(), m_DiffWindow, m_DiffWorker),
+    m_CmdToggleLineNumbers(&m_AllWindowsList, m_DiffWindow, m_DiffWorker),
     m_pAppIcon(NULL)
 {
   if(m_pCopiedIMsg == NULL)
@@ -344,31 +346,26 @@ void Application::handleIdcmpMessages()
 
     if(m_pCopiedIMsg->Class == IDCMP_MENUPICK)
     {
-      //
-      // Menu pick messages are handled here
-      //
+      struct Menu* pMenuStrip = m_pCopiedIMsg->IDCMPWindow->MenuStrip;
       UWORD menuNumber = m_pCopiedIMsg->Code;
       while(menuNumber != MENUNULL)
       {
-        // Try to find the item
-        struct MenuItem* pSelectedItem = ItemAddress(m_pCopiedIMsg->IDCMPWindow->MenuStrip, 
-                                                     menuNumber);
+        struct MenuItem* pSelectedItem = ItemAddress(pMenuStrip, menuNumber);
         if(pSelectedItem != NULL)
         {
-          // Get the user data from selected menu item
           APTR pUserData = GTMENUITEM_USERDATA(pSelectedItem);
           if(pUserData != NULL)
           {
-            // In this application design the menu user_data always
-            // contains a pointer to a Command
-            CommandBase* pSelectedCommand = static_cast<CommandBase*>(pUserData);
+            // In this application design the menu user_data always contains a
+            // pointer to a Command
+            CommandBase* pSelectedCmd = static_cast<CommandBase*>(pUserData);
 
-            // Execute this command
-            pSelectedCommand->Execute(m_pCopiedIMsg->IDCMPWindow);
+            // Execute the command
+            pSelectedCmd->Execute(m_pCopiedIMsg->IDCMPWindow);
           }
 
-          // If the user has selected multiple menu items, handle the
-          // next one in the next loop
+          // If the user has selected multiple menu items, handle the next one
+          // in the next iteration
           menuNumber = pSelectedItem->NextSelect;
         }
         else

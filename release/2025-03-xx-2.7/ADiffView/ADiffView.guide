@@ -80,7 +80,7 @@ Use 'Find next' and 'Find prev' in navigation menu to quickly navigate between s
 Re-open the 'Find...' window and again click on 'From start' or 'Backwards' to quickly navigate to the first or last result.
 
 @{b}View@{ub}
-Currently the only function in the View menu is on-the-fly switching between different tab widths. 
+The View menu allows on-the-fly switching between different tab widths and to enable/disable if the line numbers are displayed.
 
 The options "2", "4" and "8" are available. If you have specified an alternative TABSIZE as start argument of ADiffView, this can also be selected in the menu; it then is located there after the label "Custom: ". 
 

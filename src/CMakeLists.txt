@@ -42,6 +42,7 @@ add_executable (ADiffView_gcc
                 commands/CmdOpenWindow.cpp
                 commands/CmdQuit.cpp
                 commands/CmdRequester.cpp
+                commands/CmdToggleLineNumbers.cpp
                 commands/CmdWindowTitleQuickMsg.cpp
                 commands/CommandBase.cpp
                 diffengine/DiffEngine.cpp

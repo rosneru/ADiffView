@@ -92,7 +92,7 @@ void MenuBase::DisableMenuItem(struct Window* pWindow,
   }
 
   WORD menuNumber = 0;
-  struct MenuItem* pFoundItem = findItemByUserData(pUserDatMenuBaseItemToDisable, menuNumber);
+  struct MenuItem* pFoundItem = FindItemByUserData(pUserDatMenuBaseItemToDisable, menuNumber);
   if(pFoundItem == NULL)
   {
     return;
@@ -111,7 +111,7 @@ void MenuBase::EnableMenuItem(struct Window* pWindow,
   }
 
   WORD menuNumber = 0;
-  struct MenuItem* pFoundItem = findItemByUserData(pUserDatMenuBaseItemToEnable, menuNumber);
+  struct MenuItem* pFoundItem = FindItemByUserData(pUserDatMenuBaseItemToEnable, menuNumber);
   if(pFoundItem == NULL)
   {
     return;
@@ -121,7 +121,7 @@ void MenuBase::EnableMenuItem(struct Window* pWindow,
 }
 
 
-struct MenuItem* MenuBase::findItemByUserData(APTR pUserDataToFind,
+struct MenuItem* MenuBase::FindItemByUserData(APTR pUserDataToFind,
                                              WORD& foundMenuNumber)
 {
   if(m_pMenu == NULL)

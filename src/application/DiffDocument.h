@@ -74,7 +74,8 @@ public:
 
   const std::list<size_t>& getDiffIndices() const;
 
-  bool areLineNumbersEnabled() const;
+  const bool& areLineNumbersEnabled() const;
+  void setLineNumbersEnabled(bool isEnabled);
 
   bool hasLeftFileDateChanged();
   bool hasRightFileDateChanged();

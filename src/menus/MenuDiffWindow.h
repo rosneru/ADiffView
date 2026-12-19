@@ -25,6 +25,7 @@ public:
                  CommandBase* pCmdTabWidth4,
                  CommandBase* pCmdTabWidth8,
                  CommandBase* pCmdTabWidthCustom,
+                 CommandBase* pCmdToggleLineNumbers,
                  const ADiffViewArgs& args);
 
   CommandBase* getCmdCopySelection();
