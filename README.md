@@ -15,9 +15,85 @@ The diff engine uses Eugene Myers' diff algorithm and also third-party
 code in its implementation. See the LICENSE-3RD-PARTY file for more 
 information.
 
+## Design decisions
+
+### Command pattern
+
+The menus use the command pattern. Each menu item stores a pointer to a
+command object in its GadTools user data field (`nm_UserData`).
+Whenever a menu item is selected, the application simply calls the
+command's `Execute()` method.
+
+Many Amiga code examples handle menu selections like this:
+
+```cpp
+  case IDCMP_MENUPICK:
+      menuNumber = msg->Code;
+      while ((menuNumber != MENUNULL) && (!done))
+          {
+          item = ItemAddress(menuStrip, menuNumber);
+
+          menuNum = MENUNUM(menuNumber);
+          itemNum = ITEMNUM(menuNumber);
+          subNum  = SUBNUM(menuNumber);
+
+          // process all items like this
+          if ((menuNum == 0) && (itemNum == 0))
+              ;
+              // ...
+          else if ((menuNum == 0) && (itemNum == 1))
+              ;
+              // ...
+          // ...
+
+          menuNumber = item->NextSelect;
+          }
+      break;
+```
+
+As more menu items are added, this function quickly grows long. It is
+also fragile: inserting or moving a menu item shifts the indices of all
+following items, which then have to be updated by hand.
+
+With the command pattern, the menu handling code stays the same no
+matter how many menu items are added:
+
+```cpp
+  if(m_pCopiedIMsg->Class == IDCMP_MENUPICK)
+  {
+    struct Menu* pMenuStrip = m_pCopiedIMsg->IDCMPWindow->MenuStrip;
+    UWORD menuNumber = m_pCopiedIMsg->Code;
+    while(menuNumber != MENUNULL)
+    {
+      struct MenuItem* pSelectedItem = ItemAddress(pMenuStrip, menuNumber);
+      if(pSelectedItem != NULL)
+      {
+        APTR pUserData = GTMENUITEM_USERDATA(pSelectedItem);
+        if(pUserData != NULL)
+        {
+          // In this application design the menu user_data always contains a
+          // pointer to a Command
+          CommandBase* pSelectedCmd = static_cast<CommandBase*>(pUserData);
+
+          // Execute the command
+          pSelectedCmd->Execute(m_pCopiedIMsg->IDCMPWindow);
+        }
+
+        // If the user has selected multiple menu items, handle the next one
+        // in the next iteration
+        menuNumber = pSelectedItem->NextSelect;
+      }
+      else
+      {
+        menuNumber = MENUNULL;
+      }
+    }
+  }
+```
+
 ## Development environment
 
-ADiffView can be build under Linux with *cmake* and [Bebbos gcc 6.5
+ADiffView can be built under Linux with *cmake* and [Bebbo's gcc 6.5
 toolchain](https://mbergmann-sh.de/2025/10/04/bebbos-amiga-gcc-cross-compiler-toolchain-ist-umgezogen/)
 or on an Amiga with *StormC4*.
 
