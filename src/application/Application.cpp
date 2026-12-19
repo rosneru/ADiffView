@@ -51,6 +51,7 @@ Application::Application(ScreenBase& screen,
                      &m_CmdTabWidth4,
                      &m_CmdTabWidth8,
                      &m_CmdTabWidthCustom,
+                     &m_CmdToggleLineNumbers,
                      args),
     m_FilesWindowMenu(&m_CmdOpenFilesWindow, 
                       &m_CmdAboutRequester, 
@@ -126,6 +127,7 @@ Application::Application(ScreenBase& screen,
     m_CmdTabWidth4(&m_AllWindowsList, 4, m_DiffWindow, m_DiffWorker),
     m_CmdTabWidth8(&m_AllWindowsList, 8, m_DiffWindow, m_DiffWorker),
     m_CmdTabWidthCustom(&m_AllWindowsList, m_Args.getTabSize(), m_DiffWindow, m_DiffWorker),
+    m_CmdToggleLineNumbers(&m_AllWindowsList, m_DiffWindow, m_DiffWorker),
     m_pAppIcon(NULL)
 {
   if(m_pCopiedIMsg == NULL)

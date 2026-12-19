@@ -35,6 +35,7 @@
 #include "CmdOpenWindow.h"
 #include "CmdQuit.h"
 #include "CmdRequester.h"
+#include "CmdToggleLineNumbers.h"
 #include "CmdWindowTitleQuickMsg.h"
 #include "TextFinder.h"
 #include "DiffWindow.h"
@@ -100,6 +101,7 @@ private:
   CmdChangeTabulatorWidth m_CmdTabWidth4;
   CmdChangeTabulatorWidth m_CmdTabWidth8;
   CmdChangeTabulatorWidth m_CmdTabWidthCustom;
+  CmdToggleLineNumbers m_CmdToggleLineNumbers;
   std::string m_AboutMsg;
 
   std::vector<WindowBase*> m_AllWindowsList;
