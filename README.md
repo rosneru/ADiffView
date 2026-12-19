@@ -2,27 +2,24 @@
 
 ## About
 
-ADiffView is a diff tool for Amiga computers. It compares two ASCII text
-files and displays the differences side by side.
+ADiffView is a diff tool for Amiga computers. It compares two ASCII text files
+and displays the differences side by side.
 
-It needs at least AmigaOS3.0 to run but utilizes one feature
-*("Offscreen dragging" for its windows when own screen is used)* of
-recent OS3.1.4.
+It needs at least AmigaOS3.0 to run but utilizes one feature *("Offscreen
+dragging" for its windows when own screen is used)* of recent OS3.1.4.
 
 ![Screenshot](doc/screenshots/ADiffView-v2.6.png)
 
-The diff engine uses Eugene Myers' diff algorithm and also third-party 
-code in its implementation. See the LICENSE-3RD-PARTY file for more 
-information.
+The diff engine uses Eugene Myers' diff algorithm and also third-party code in
+its implementation. See the LICENSE-3RD-PARTY file for more information.
 
 ## Design decisions
 
 ### Command pattern
 
-The menus use the command pattern. Each menu item stores a pointer to a
-command object in its GadTools user data field (`nm_UserData`).
-Whenever a menu item is selected, the application simply calls the
-command's `Execute()` method.
+The menus use the command pattern. Each menu item stores a pointer to a command
+object in its GadTools user data field (`nm_UserData`). Whenever a menu item is
+selected, the application simply calls the command's `Execute()` method.
 
 Many Amiga code examples handle menu selections like this:
 
@@ -51,12 +48,12 @@ Many Amiga code examples handle menu selections like this:
       break;
 ```
 
-As more menu items are added, this function quickly grows long. It is
-also fragile: inserting or moving a menu item shifts the indices of all
-following items, which then have to be updated by hand.
+As more menu items are added, this function quickly grows long. It is also
+fragile: inserting or moving a menu item shifts the indices of all following
+items, which then have to be updated by hand.
 
-With the command pattern, the menu handling code stays the same no
-matter how many menu items are added:
+With the command pattern, the menu handling code stays the same no matter how
+many menu items are added:
 
 ```cpp
   if(m_pCopiedIMsg->Class == IDCMP_MENUPICK)
@@ -100,8 +97,8 @@ or on an Amiga with *StormC4*.
 ## Build with Linux
 ### Dependencies
 
-The project was built with Debian on Windows with the Linux subsystem
-(WSL). The following packages must bbe installed in Debian:
+The project was built with Debian on Windows with the Linux subsystem (WSL). The
+following packages must bbe installed in Debian:
 
  - build-essentials
  - cmake
@@ -145,14 +142,13 @@ make -j4
 
 On a Linux machine open the ADiffView directory in VSCode.
 
-The VSCode default build task (see tasks.json) was set up to use the
-manually created Makefile above.
+The VSCode default build task (see tasks.json) was set up to use the manually
+created Makefile above.
 
 From within VSCode building can be started with **Ctrl + Shift + b**.
 
-Then the Amiga 68k binary ADiffView_gcc is rebuild according to the
-changes made to the source code. This ia a stripped release build for
-68k Amigas.
+Then the Amiga 68k binary ADiffView_gcc is rebuild according to the changes made
+to the source code. This ia a stripped release build for 68k Amigas.
 
 ### Build and run the unit tests
 There are some unit tests in directory `src/diffengine/test_boost/`.
@@ -174,22 +170,22 @@ qmake ../src/diffengine/test_boost/DiffEngine_test_boost.pro
 make -j4
 ```
 
-Now the tests are build initially. To rebuild and run the tests after
-code changes, press *F5* in VSCode
+Now the tests are build initially. To rebuild and run the tests after code
+changes, press *F5* in VSCode
 
 ## Build on Amiga
 
-**NOTE:** *Starting with latest version, ADiffView uses features of the
-2022 released [NDK3.2](https://aminet.net/package/dev/misc/NDK3.2) - and
-this is not working with StormC4. The developers are still working on
-the NDK and - but until it is fixed this chapter isn't true anymore and
-building is only available from Linux with bebbos gcc.*
+**NOTE:** *Starting with latest version, ADiffView uses features of the 2022
+released [NDK3.2](https://aminet.net/package/dev/misc/NDK3.2) - and this is not
+working with StormC4. The developers are still working on the NDK and - but
+until it is fixed this chapter isn't true anymore and building is only available
+from Linux with bebbos gcc.*
 
-A project file for StormC4 is included so that the project can also be
-built on the Amiga.
+A project file for StormC4 is included so that the project can also be built on
+the Amiga.
 
-StormC4 contains a working source-level debugger with variable display.
-This was an important tool during development.
+StormC4 contains a working source-level debugger with variable display. This was
+an important tool during development.
 
 ### Dependencies
 
@@ -198,10 +194,9 @@ This was an important tool during development.
 
 ### Build and run
 
-To build with StormC4 click on the button *Open project* and select the
-file `ADiffView.¶`
+To build with StormC4 click on the button *Open project* and select the file
+`ADiffView.¶`
 
 Press *F8* to start building.
 
-To run ADiffView after a successful build click on the *Run* icon or
-press *F9*.
+To run ADiffView after a successful build click on the *Run* icon or press *F9*.
