@@ -209,11 +209,19 @@ bool DiffWindow::open(InitialPosition initialPos)
 }
 
 
-bool DiffWindow::setDocument(DiffDocument* pDiffDocument)
+bool DiffWindow::setDocument(DiffDocument* pDiffDocument, bool preserveTextPos)
 {
   if(pDiffDocument == NULL)
   {
     return false;
+  }
+
+  if(preserveTextPos)
+  {
+    if(m_pLeftTextArea)
+    {
+      m_ScrollToLineAfterLoad = m_pLeftTextArea->getY();
+    }
   }
 
   m_pDocument = pDiffDocument;

@@ -1,7 +1,6 @@
 #ifndef CMD_TOGGLE_LINE_NUMBERS_H
 #define CMD_TOGGLE_LINE_NUMBERS_H
 
-#include "MenuBase.h"
 #include "CommandBase.h"
 #include "DiffWindow.h"
 #include "DiffWorker.h"

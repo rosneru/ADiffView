@@ -19,7 +19,6 @@ DiffInputFileAmiga::DiffInputFileAmiga(APTR pPoolHeader,
                                        ProgressReporter& progress,
                                        const char* pProgressDescription,
                                        const char* pFileName,
-                                       bool lineNumbersEnabled,
                                        bool ignoreLeadingSpaces,
                                        bool ignoreTrailingSpaces)
   : DiffInputFileBase(isCancelRequested),
@@ -122,11 +121,7 @@ DiffInputFileAmiga::DiffInputFileAmiga(APTR pPoolHeader,
     }
   }
 
-  if(lineNumbersEnabled)
-  {
-    collectLineNumbers(getNumLines());
-  }
-
+  collectLineNumbers(getNumLines());
   progress.SetValue(100);
 }
 
