@@ -346,6 +346,14 @@ bool DiffWindow::setDocument(DiffDocument* pDiffDocument, bool preserveTextPos)
     m_ScrollToLineAfterLoad = 0;
   }
 
+  // Construct window title
+  m_WindowTitle = "ADiffView ( ";
+  m_WindowTitle += FilePart(pDiffDocument->getLeftFileName());
+  m_WindowTitle += " | ";
+  m_WindowTitle += FilePart(pDiffDocument->getRightFileName());
+  m_WindowTitle += " )";
+  setTitle(m_WindowTitle.c_str());
+
   return true;
 }
 

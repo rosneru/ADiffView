@@ -171,6 +171,7 @@ private:
 
   DiffWindowRastports* m_pRPorts;
   DiffDocument* m_pDocument;
+  std::string m_WindowTitle;
   char m_EmptyChar;
 
   struct Gadget* m_pLastParentGadget;
