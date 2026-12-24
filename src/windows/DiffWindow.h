@@ -58,6 +58,11 @@ public:
   void setTabulatorSize(ULONG tabSize);
 
   /**
+   * Set the window title that is temporarily displayed as a quick message
+   */
+  void setTitleQuickMsg(const char* pTitle);
+
+  /**
    * Re-renders the documents without clearing the area before
    * If a lineId is given, only this line is rendered.
    */
@@ -172,6 +177,7 @@ private:
   DiffWindowRastports* m_pRPorts;
   DiffDocument* m_pDocument;
   std::string m_WindowTitle;
+  std::string m_WindowTitleQuickMsg;
   char m_EmptyChar;
 
   struct Gadget* m_pLastParentGadget;

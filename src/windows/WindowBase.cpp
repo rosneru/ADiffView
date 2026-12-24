@@ -237,7 +237,12 @@ void WindowBase::setTitle(const char* pNewTitle)
 {
   if(pNewTitle == NULL)
   {
-    return;
+    if(m_Title.length() < 1)
+    {
+      return;
+    }
+
+    pNewTitle = m_Title.c_str();
   }
 
   m_Title = pNewTitle;
@@ -248,9 +253,10 @@ void WindowBase::setTitle(const char* pNewTitle)
     return;
   }
 
-  // Call intuition function to set the window title Note the ~0 inverts
-  // the value and is a value of -1. That means the screen title remains
-  // unchanged.
+  // Call Intuition function to set the window title.
+  // Note: the ~0 inverts all bits of the following value 0, so it becomes 
+  // 0xFFFFFFFF, resulting in a ptr value of -1. That signals Intuition to leave
+  //  the screen title unchanged.
   SetWindowTitles(m_pWindow, m_Title.c_str(), (STRPTR) ~0);
 }
 

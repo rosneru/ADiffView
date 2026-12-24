@@ -374,6 +374,12 @@ void DiffWindow::setTabulatorSize(ULONG tabSize)
   renderDocuments();
 }
 
+void DiffWindow::setTitleQuickMsg(const char* pTitle)
+{
+  m_WindowTitleQuickMsg = pTitle;
+  SetWindowTitles(m_pWindow, m_WindowTitleQuickMsg.c_str(), (STRPTR) ~0);
+}
+
 
 void DiffWindow::renderDocuments(long long justThisLineId)
 {
