@@ -101,7 +101,7 @@ public:
    * there is one. So, if  the title was changed from another place (e.g. a
    * command) you can reset it to its original with `setTitle(NULL);`
    */
-  void setTitle(const char* pNewTitle);
+  virtual void setTitle(const char* pNewTitle);
 
 
   /**

@@ -374,10 +374,17 @@ void DiffWindow::setTabulatorSize(ULONG tabSize)
   renderDocuments();
 }
 
+void DiffWindow::setTitle(const char* pNewTitle)
+{
+  ScrollbarWindow::setTitle(pNewTitle);
+  m_IsWindowTitleQuickMsgActive = false;
+}
+
 void DiffWindow::setTitleQuickMsg(const char* pTitle)
 {
   m_WindowTitleQuickMsg = pTitle;
   SetWindowTitles(m_pWindow, m_WindowTitleQuickMsg.c_str(), (STRPTR) ~0);
+  m_IsWindowTitleQuickMsgActive = true;
 }
 
 
@@ -654,6 +661,12 @@ void DiffWindow::handleYChange(size_t newY)
 void DiffWindow::handleXIncrease(size_t numChars,
                            bool bTriggeredByScrollPot)
 {
+  // Reset Window title if a quick message is displayed currently
+  if(m_IsWindowTitleQuickMsgActive)
+  {
+    setTitle(NULL);
+  }
+
   m_pLeftTextArea->scrollLeft(numChars);
   m_pRightTextArea->scrollLeft(numChars);
 
@@ -669,6 +682,12 @@ void DiffWindow::handleXIncrease(size_t numChars,
 void DiffWindow::handleXDecrease(size_t numChars,
                                  bool bTriggeredByScrollPot)
 {
+  // Reset Window title if a quick message is displayed currently
+  if(m_IsWindowTitleQuickMsgActive)
+  {
+    setTitle(NULL);
+  }
+
   m_pLeftTextArea->scrollRight(numChars);
   m_pRightTextArea->scrollRight(numChars);
 
@@ -684,6 +703,12 @@ void DiffWindow::handleXDecrease(size_t numChars,
 void DiffWindow::handleYIncrease(size_t numLines,
                                  bool bTriggeredByScrollPot)
 {
+  // Reset Window title if a quick message is displayed currently
+  if(m_IsWindowTitleQuickMsgActive)
+  {
+    setTitle(NULL);
+  }
+
   m_pLeftTextArea->scrollUp(numLines);
   m_pRightTextArea->scrollUp(numLines);
 
@@ -699,6 +724,12 @@ void DiffWindow::handleYIncrease(size_t numLines,
 void DiffWindow::handleYDecrease(size_t numLines,
                                  bool bTriggeredByScrollPot)
 {
+  // Reset Window title if a quick message is displayed currently
+  if(m_IsWindowTitleQuickMsgActive)
+  {
+    setTitle(NULL);
+  }
+
   m_pLeftTextArea->scrollDown(numLines);
   m_pRightTextArea->scrollDown(numLines);
 
