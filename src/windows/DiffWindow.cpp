@@ -646,6 +646,12 @@ void DiffWindow::handleIDCMP(const struct IntuiMessage* pMsg)
 
 void DiffWindow::handleXChange(size_t newX)
 {
+  // Reset Window title if a quick message is displayed currently
+  if(m_IsWindowTitleQuickMsgActive)
+  {
+    setTitle(NULL);
+  }
+
   m_pLeftTextArea->scrollLeftToColumn(newX);
   m_pRightTextArea->scrollLeftToColumn(newX);
 }
@@ -653,13 +659,19 @@ void DiffWindow::handleXChange(size_t newX)
 
 void DiffWindow::handleYChange(size_t newY)
 {
+  // Reset Window title if a quick message is displayed currently
+  if(m_IsWindowTitleQuickMsgActive)
+  {
+    setTitle(NULL);
+  }
+
   m_pLeftTextArea->scrollTopToRow(newY);
   m_pRightTextArea->scrollTopToRow(newY);
 }
 
 
 void DiffWindow::handleXIncrease(size_t numChars,
-                           bool bTriggeredByScrollPot)
+                                 bool bTriggeredByScrollPot)
 {
   // Reset Window title if a quick message is displayed currently
   if(m_IsWindowTitleQuickMsgActive)
@@ -708,6 +720,7 @@ void DiffWindow::handleYIncrease(size_t numLines,
   {
     setTitle(NULL);
   }
+
 
   m_pLeftTextArea->scrollUp(numLines);
   m_pRightTextArea->scrollUp(numLines);

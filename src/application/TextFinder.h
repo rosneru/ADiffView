@@ -21,7 +21,7 @@
  * is currently opened in DiffWorker.
  * 
  * Additionally, methods are provided to navigate between search results
- * in the DiffWindow when it is open.
+ * in the DiffWindow.
  *
  * @author Uwe Rosner
  * @date 12/04/2021
