@@ -1,19 +1,12 @@
-#ifdef __clang__
-  #include <clib/exec_protos.h>
-  #include <clib/intuition_protos.h>
-#else
-  #include <proto/exec.h>
-  #include <proto/intuition.h>
-#endif
-
 #include <intuition/intuition.h>
 
 #include "CmdWindowTitleQuickMsg.h"
 
 
-CmdWindowTitleQuickMsg::CmdWindowTitleQuickMsg(std::vector<WindowBase*>* pAllWindowsVector)
+CmdWindowTitleQuickMsg::CmdWindowTitleQuickMsg(std::vector<WindowBase*>* pAllWindowsVector,
+                                               DiffWindow& diffWindow)
   : CommandBase(pAllWindowsVector),
-    m_Message("Medium is the message")
+    m_DiffWindow(diffWindow)
 {
 }
 
@@ -29,19 +22,16 @@ void CmdWindowTitleQuickMsg::setTitleMessage(const std::string message)
 
 void CmdWindowTitleQuickMsg::Execute(struct Window* pActiveWindow)
 {
-  if(m_OriginalWindowTitle.length() < 1)
-  {
-    m_OriginalWindowTitle = (char*)pActiveWindow->Title;
-  }
 
-  if(m_Message.length() < 1)
+  if(m_Message.length() > 0)
   {
-    m_ConcatenatedWindowTitle = m_OriginalWindowTitle;
+    std::string newTitle = "ADiffView: ";
+    newTitle += m_Message;
+    m_DiffWindow.setTitleQuickMsg(newTitle.c_str());
   }
   else
   {
-    m_ConcatenatedWindowTitle = m_OriginalWindowTitle + " - " + m_Message;
+    // No message: Reset window title to its original
+    m_DiffWindow.setTitle(NULL);
   }
-
-  SetWindowTitles(pActiveWindow, m_ConcatenatedWindowTitle.c_str(), (STRPTR) ~0);
 }

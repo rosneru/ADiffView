@@ -4,9 +4,10 @@
 #include <string>
 
 #include "CommandBase.h"
+#include "DiffWindow.h"
 
 /**
- * Command to display a message in the title of a window for a short
+ * Command to display a message in the title of the `DiffWindow` for a short
  * time.
  *
  * @author Uwe Rosner
@@ -15,7 +16,8 @@
 class CmdWindowTitleQuickMsg : public CommandBase
 {
 public:
-  CmdWindowTitleQuickMsg(std::vector<WindowBase*>* pAllWindowsVector);
+  CmdWindowTitleQuickMsg(std::vector<WindowBase*>* pAllWindowsVector,
+                         DiffWindow& diffWindow);
   virtual ~CmdWindowTitleQuickMsg();
 
   virtual void Execute(struct Window* pActiveWindow);
@@ -23,9 +25,8 @@ public:
   void setTitleMessage(const std::string message);
 
 private:
+  DiffWindow& m_DiffWindow;
   std::string m_Message;
-  std::string m_OriginalWindowTitle;
-  std::string m_ConcatenatedWindowTitle;
 };
 
 #endif

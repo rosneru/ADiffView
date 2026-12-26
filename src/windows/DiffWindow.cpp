@@ -346,6 +346,14 @@ bool DiffWindow::setDocument(DiffDocument* pDiffDocument, bool preserveTextPos)
     m_ScrollToLineAfterLoad = 0;
   }
 
+  // Construct window title
+  m_WindowTitle = "ADiffView ( ";
+  m_WindowTitle += FilePart(pDiffDocument->getLeftFileName());
+  m_WindowTitle += " | ";
+  m_WindowTitle += FilePart(pDiffDocument->getRightFileName());
+  m_WindowTitle += " )";
+  setTitle(m_WindowTitle.c_str());
+
   return true;
 }
 
@@ -364,6 +372,19 @@ void DiffWindow::setTabulatorSize(ULONG tabSize)
   m_pLeftTextArea->clearText();
   m_pRightTextArea->clearText();
   renderDocuments();
+}
+
+void DiffWindow::setTitle(const char* pNewTitle)
+{
+  ScrollbarWindow::setTitle(pNewTitle);
+  m_IsWindowTitleQuickMsgActive = false;
+}
+
+void DiffWindow::setTitleQuickMsg(const char* pTitle)
+{
+  m_WindowTitleQuickMsg = pTitle;
+  SetWindowTitles(m_pWindow, m_WindowTitleQuickMsg.c_str(), (STRPTR) ~0);
+  m_IsWindowTitleQuickMsgActive = true;
 }
 
 
@@ -625,6 +646,12 @@ void DiffWindow::handleIDCMP(const struct IntuiMessage* pMsg)
 
 void DiffWindow::handleXChange(size_t newX)
 {
+  // Reset Window title if a quick message is displayed currently
+  if(m_IsWindowTitleQuickMsgActive)
+  {
+    setTitle(NULL);
+  }
+
   m_pLeftTextArea->scrollLeftToColumn(newX);
   m_pRightTextArea->scrollLeftToColumn(newX);
 }
@@ -632,14 +659,26 @@ void DiffWindow::handleXChange(size_t newX)
 
 void DiffWindow::handleYChange(size_t newY)
 {
+  // Reset Window title if a quick message is displayed currently
+  if(m_IsWindowTitleQuickMsgActive)
+  {
+    setTitle(NULL);
+  }
+
   m_pLeftTextArea->scrollTopToRow(newY);
   m_pRightTextArea->scrollTopToRow(newY);
 }
 
 
 void DiffWindow::handleXIncrease(size_t numChars,
-                           bool bTriggeredByScrollPot)
+                                 bool bTriggeredByScrollPot)
 {
+  // Reset Window title if a quick message is displayed currently
+  if(m_IsWindowTitleQuickMsgActive)
+  {
+    setTitle(NULL);
+  }
+
   m_pLeftTextArea->scrollLeft(numChars);
   m_pRightTextArea->scrollLeft(numChars);
 
@@ -655,6 +694,12 @@ void DiffWindow::handleXIncrease(size_t numChars,
 void DiffWindow::handleXDecrease(size_t numChars,
                                  bool bTriggeredByScrollPot)
 {
+  // Reset Window title if a quick message is displayed currently
+  if(m_IsWindowTitleQuickMsgActive)
+  {
+    setTitle(NULL);
+  }
+
   m_pLeftTextArea->scrollRight(numChars);
   m_pRightTextArea->scrollRight(numChars);
 
@@ -670,6 +715,13 @@ void DiffWindow::handleXDecrease(size_t numChars,
 void DiffWindow::handleYIncrease(size_t numLines,
                                  bool bTriggeredByScrollPot)
 {
+  // Reset Window title if a quick message is displayed currently
+  if(m_IsWindowTitleQuickMsgActive)
+  {
+    setTitle(NULL);
+  }
+
+
   m_pLeftTextArea->scrollUp(numLines);
   m_pRightTextArea->scrollUp(numLines);
 
@@ -685,6 +737,12 @@ void DiffWindow::handleYIncrease(size_t numLines,
 void DiffWindow::handleYDecrease(size_t numLines,
                                  bool bTriggeredByScrollPot)
 {
+  // Reset Window title if a quick message is displayed currently
+  if(m_IsWindowTitleQuickMsgActive)
+  {
+    setTitle(NULL);
+  }
+
   m_pLeftTextArea->scrollDown(numLines);
   m_pRightTextArea->scrollDown(numLines);
 

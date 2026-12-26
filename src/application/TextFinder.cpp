@@ -125,12 +125,6 @@ bool TextFinder::displayFirstResult(bool doSignalIfNoResultFound)
     {
       signalNoResultFound();
     }
-    else
-    {
-      // Clear the window title message that may have been displayed previously
-      m_CmdWindowTitleQuickMsg.setTitleMessage("");
-      m_CmdWindowTitleQuickMsg.Execute(m_DiffWindow.getIntuiWindow());
-    }
 
     return false;
   }
@@ -147,10 +141,6 @@ bool TextFinder::displayFirstResult(bool doSignalIfNoResultFound)
                                              pResult->getCharId());
 
   scrollToNewResult(pResult);
-
-  // Clear the window title message that may have been displayed previously
-  m_CmdWindowTitleQuickMsg.setTitleMessage("");
-  m_CmdWindowTitleQuickMsg.Execute(m_DiffWindow.getIntuiWindow());
 
   return true;
 }
@@ -200,12 +190,6 @@ bool TextFinder::displayLastResult(bool doSignalIfNoResultFound)
     {
       signalNoResultFound();
     }
-    else
-    {
-      // Clear the window title message that may have been displayed previously
-      m_CmdWindowTitleQuickMsg.setTitleMessage("");
-      m_CmdWindowTitleQuickMsg.Execute(m_DiffWindow.getIntuiWindow());
-    }
 
     return false;
   }
@@ -222,10 +206,6 @@ bool TextFinder::displayLastResult(bool doSignalIfNoResultFound)
                                              pResult->getCharId());
 
   scrollToNewResult(pResult);
-
-  // Clear the window title message that may have been displayed previously
-  m_CmdWindowTitleQuickMsg.setTitleMessage("");
-  m_CmdWindowTitleQuickMsg.Execute(m_DiffWindow.getIntuiWindow());
 
   return true;
 }
@@ -279,12 +259,6 @@ bool TextFinder::displayNextResult(bool doSignalIfNoResultFound,
     {
       signalNoResultFound();
     }
-    else
-    {
-      // Clear the window title message that may have been displayed previously
-      m_CmdWindowTitleQuickMsg.setTitleMessage("");
-      m_CmdWindowTitleQuickMsg.Execute(m_DiffWindow.getIntuiWindow());
-    }
 
     return false;
   }
@@ -301,10 +275,6 @@ bool TextFinder::displayNextResult(bool doSignalIfNoResultFound,
                                              pResult->getCharId());
 
   scrollToNewResult(pResult);
-
-  // Clear the window title message that may have been displayed previously
-  m_CmdWindowTitleQuickMsg.setTitleMessage("");
-  m_CmdWindowTitleQuickMsg.Execute(m_DiffWindow.getIntuiWindow());
 
   return true;
 }
@@ -357,12 +327,6 @@ bool TextFinder::displayPrevResult(bool doSignalIfNoResultFound)
     {
       signalNoResultFound();
     }
-    else
-    {
-      // Clear the window title message that may have been displayed previously
-      m_CmdWindowTitleQuickMsg.setTitleMessage("");
-      m_CmdWindowTitleQuickMsg.Execute(m_DiffWindow.getIntuiWindow());
-    }
 
     return false;
   }
@@ -379,10 +343,6 @@ bool TextFinder::displayPrevResult(bool doSignalIfNoResultFound)
                                              pResult->getCharId());
 
   scrollToNewResult(pResult);
-
-  // Clear the window title message that may have been displayed previously
-  m_CmdWindowTitleQuickMsg.setTitleMessage("");
-  m_CmdWindowTitleQuickMsg.Execute(m_DiffWindow.getIntuiWindow());
 
   return true;
 }
@@ -429,6 +389,9 @@ void TextFinder::applyNewSearchEngine()
 
   // And is not 'the new search engine' anymore
   m_pNewSearchEngine = NULL;
+
+  m_CmdWindowTitleQuickMsg.setTitleMessage("");
+  m_CmdWindowTitleQuickMsg.Execute(m_DiffWindow.getIntuiWindow());
 
   m_DiffWindow.clearSearchResultSelection(false);
   markAllResults();

@@ -95,9 +95,13 @@ public:
   const char* getTitle() const;
 
   /**
-   * Set the window title
+   * Set the window title.
+   *
+   * If `pNewTitle` is `NULL` the formerly used window title is set again - if
+   * there is one. So, if  the title was changed from another place (e.g. a
+   * command) you can reset it to its original with `setTitle(NULL);`
    */
-  void setTitle(const char* pNewTitle);
+  virtual void setTitle(const char* pNewTitle);
 
 
   /**
