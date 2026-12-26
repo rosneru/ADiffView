@@ -24,8 +24,10 @@ CHANGES
 2.7 (xx.xx.2027)
 - Fixed that input files with a path length > 255 chars couldn't be
   opened. This is done using a method described in the new RKRM Dos.
-- Added an option to toggle on-the-fly if line numbers are displayed
-  or not (new menu item 'View->Line numbers').
+- Added an option to toggle on-the-fly whether line numbers are 
+  displayed or not (new menu item 'View->Line numbers').
+- Added that the names of the files being compared are also displayed in
+  the window title.
 
 2.6 (26.06.2024)
 - Fixed a bug that was quietly introduced in yesterday's version 2.5
