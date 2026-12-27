@@ -55,6 +55,11 @@ public:
 
   DiffDocument* getDiffDocument();
 
+  /**
+   * Returns the number of the current DiffDocument or 0 if there is none.
+   */
+  unsigned long getDiffDocumentNumber() const;
+
 private:
   std::string& m_LeftSrcFilePath;
   std::string& m_RightSrcFilePath;

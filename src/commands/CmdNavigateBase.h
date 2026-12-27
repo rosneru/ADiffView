@@ -26,6 +26,7 @@ protected:
   CmdWindowTitleQuickMsg& m_CmdWindowTitleQuickMsg;
 
   DiffDocument* m_pDiffDocument;
+  unsigned long m_DiffDocumentNumber;
   std::list<size_t>::const_iterator m_DiffIndicesIterator;
 
   long m_FormerLineId;

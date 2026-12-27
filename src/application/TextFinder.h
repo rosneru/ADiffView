@@ -91,6 +91,7 @@ private:
   const volatile bool& m_IsCompareRunning;
 
   DiffDocument* m_pDiffDocument;
+  unsigned long m_DiffDocumentNumber;
   DiffFileSearchEngine* m_pSearchEngine;
   DiffFileSearchEngine* m_pNewSearchEngine;
 

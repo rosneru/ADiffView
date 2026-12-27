@@ -221,3 +221,8 @@ DiffDocument* DiffWorker::getDiffDocument()
 {
   return m_pDiffDocument;
 }
+
+unsigned long DiffWorker::getDiffDocumentNumber() const
+{
+  return (m_pDiffDocument == NULL) ? 0 : m_pDiffDocument->getNumber();
+}

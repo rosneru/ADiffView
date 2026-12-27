@@ -12,6 +12,8 @@
 #include "DiffDocument.h"
 #include "DiffEngine.h"
 
+unsigned long DiffDocument::m_LastNumber = 0;
+
 DiffDocument::DiffDocument(const char* pLeftFilePath,
                            const char* pRightFilePath,
                            bool& isCancelRequested,
@@ -21,7 +23,8 @@ DiffDocument::DiffDocument(const char* pLeftFilePath,
                            bool ignoreLeadingSpaces,
                            bool ignoreTrailingSpaces,
                            bool countByLines)
-  : m_LeftSrcFile(m_Pool.Header(),
+  : m_Number(++m_LastNumber),
+    m_LeftSrcFile(m_Pool.Header(),
                   isCancelRequested,
                   progress,
                   "Loading left file",
@@ -58,6 +61,11 @@ DiffDocument::DiffDocument(const char* pLeftFilePath,
 DiffDocument::~DiffDocument()
 {
 
+}
+
+unsigned long DiffDocument::getNumber() const
+{
+  return m_Number;
 }
 
 bool DiffDocument::startCompare()
