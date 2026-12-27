@@ -32,12 +32,14 @@ DiffWindow::DiffWindow(ScreenBase& screen,
                        struct MsgPort* pIdcmpMsgPort,
                        MenuBase* pMenu,
                        ULONG tabSize,
-                       CommandBase& cmdDiff)
+                       CommandBase& cmdDiff,
+                       const volatile bool& isCompareRunning)
   : ScrollbarWindow(screen, pIdcmpMsgPort, pMenu),
     m_Pens(pens),
     m_TabSize(tabSize),
     m_pMenuDiffWindow((MenuDiffWindow*)pMenu),
     m_CmdCompare(cmdDiff),
+    m_IsCompareRunning(isCompareRunning),
     m_pRPorts(NULL),
     m_pDocument(NULL),
     m_EmptyChar('\0'),
@@ -565,7 +567,9 @@ void DiffWindow::handleIDCMP(const struct IntuiMessage* pMsg)
   {
     case IDCMP_ACTIVEWINDOW:
     {
-      if(m_pDocument != NULL)
+      // While a compare is running the worker deletes and re-creates the
+      // document, so it must not be accessed here.
+      if(!m_IsCompareRunning && m_pDocument != NULL)
       {
         // Always check both files: each call also updates the remembered
         // date, so the next activation doesn't ask again.

@@ -36,6 +36,7 @@ public:
              MsgPort* pProgressPort,
              bool& isCancelRequested,
              bool& isExitAllowed,
+             volatile bool& isCompareRunning,
              const ADiffViewArgs& args);
 
   virtual ~DiffWorker();

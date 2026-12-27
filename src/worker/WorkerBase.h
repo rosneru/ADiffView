@@ -17,11 +17,20 @@ class WorkerBase
 {
 public:
 
-  WorkerBase();
+  /**
+   * @param isRunning
+   * Is set to true by run() and back to false when the background
+   * process has completed its work (successfully or not).
+   */
+  WorkerBase(volatile bool& isRunning);
   virtual ~WorkerBase();
 
   /**
    * Creates and starts the background process.
+   *
+   * @returns
+   * false if the process could not be started or if the previous one is
+   * still running.
    */
   bool run();
 
@@ -38,6 +47,7 @@ protected:
 private:
   struct Process* m_pBackgrProcess;
   bool m_IsExitRequested;
+  volatile bool& m_IsRunning;
 
   static void startup();
 };
