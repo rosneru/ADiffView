@@ -13,11 +13,13 @@
 TextFinder::TextFinder(DiffWorker& diffWorker,
                        DiffWindow& diffWindow,
                        unsigned long tabSize,
-                       CmdWindowTitleQuickMsg& cmdWindowTitleQuickMsg)
+                       CmdWindowTitleQuickMsg& cmdWindowTitleQuickMsg,
+                       const volatile bool& isCompareRunning)
   : m_DiffWorker(diffWorker),
     m_DiffWindow(diffWindow),
     m_TabSize(tabSize),
     m_CmdWindowTitleQuickMsg(cmdWindowTitleQuickMsg),
+    m_IsCompareRunning(isCompareRunning),
     m_pDiffDocument(NULL),
     m_pSearchEngine(NULL),
     m_pNewSearchEngine(NULL),
@@ -83,6 +85,11 @@ void TextFinder::markAllResults()
 
 bool TextFinder::displayFirstResult(bool doSignalIfNoResultFound)
 {
+  if(m_IsCompareRunning)
+  {
+    return false;
+  }
+
   if((m_pSearchEngine == NULL) && (m_pNewSearchEngine == NULL))
   {
     return false;
@@ -147,6 +154,11 @@ bool TextFinder::displayFirstResult(bool doSignalIfNoResultFound)
 
 bool TextFinder::displayLastResult(bool doSignalIfNoResultFound)
 {
+  if(m_IsCompareRunning)
+  {
+    return false;
+  }
+
   if((m_pSearchEngine == NULL) && (m_pNewSearchEngine == NULL))
   {
     return false;
@@ -214,6 +226,11 @@ bool TextFinder::displayLastResult(bool doSignalIfNoResultFound)
 bool TextFinder::displayNextResult(bool doSignalIfNoResultFound,
                                    bool dontSkipCurrentPage)
 {
+  if(m_IsCompareRunning)
+  {
+    return false;
+  }
+
   if((m_pSearchEngine == NULL) && (m_pNewSearchEngine == NULL))
   {
     return false;
@@ -282,6 +299,11 @@ bool TextFinder::displayNextResult(bool doSignalIfNoResultFound,
 
 bool TextFinder::displayPrevResult(bool doSignalIfNoResultFound)
 {
+  if(m_IsCompareRunning)
+  {
+    return false;
+  }
+
   if((m_pSearchEngine == NULL) && (m_pNewSearchEngine == NULL))
   {
     return false;
@@ -350,7 +372,7 @@ bool TextFinder::displayPrevResult(bool doSignalIfNoResultFound)
 
 bool TextFinder::isFormerResultDisplayed() const
 {
-  return m_pFormerResult != NULL;
+  return !m_IsCompareRunning && (m_pFormerResult != NULL);
 }
 
 
@@ -512,6 +534,11 @@ const char* TextFinder::getSearchText() const
 
 void TextFinder::setSearchText(const char* pSearchText)
 {
+  if(m_IsCompareRunning)
+  {
+    return;
+  }
+
   if(m_pNewSearchEngine != NULL)
   {
     if(m_pNewSearchEngine->getSearchString() == pSearchText)
@@ -569,6 +596,11 @@ bool TextFinder::isCaseIgnored() const
 
 void TextFinder::setCaseIgnored(bool isCaseIgnored)
 {
+  if(m_IsCompareRunning)
+  {
+    return;
+  }
+
   if(m_pNewSearchEngine != NULL)
   {
     if(m_pNewSearchEngine->isCaseIgnored() == isCaseIgnored)
@@ -626,6 +658,11 @@ SearchLocation TextFinder::getLocation() const
 
 void TextFinder::setLocation(SearchLocation location)
 {
+  if(m_IsCompareRunning)
+  {
+    return;
+  }
+
   if(m_pNewSearchEngine != NULL)
   {
     if(m_pNewSearchEngine->getLocation() == location)

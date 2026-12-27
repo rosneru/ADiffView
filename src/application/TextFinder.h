@@ -23,6 +23,9 @@
  * Additionally, methods are provided to navigate between search results
  * in the DiffWindow.
  *
+ * While a compare is running the setters and the display methods do
+ * nothing, because the worker deletes and re-creates the DiffDocument.
+ *
  * @author Uwe Rosner
  * @date 12/04/2021
  */
@@ -32,7 +35,8 @@ public:
   TextFinder(DiffWorker& diffWorker,
              DiffWindow& diffWindow,
              unsigned long tabSize,
-             CmdWindowTitleQuickMsg& cmdWindowTitleQuickMsg);
+             CmdWindowTitleQuickMsg& cmdWindowTitleQuickMsg,
+             const volatile bool& isCompareRunning);
 
   virtual ~TextFinder();
 
@@ -84,6 +88,7 @@ private:
   DiffWindow& m_DiffWindow;
   unsigned long m_TabSize;
   CmdWindowTitleQuickMsg& m_CmdWindowTitleQuickMsg;
+  const volatile bool& m_IsCompareRunning;
 
   DiffDocument* m_pDiffDocument;
   DiffFileSearchEngine* m_pSearchEngine;
