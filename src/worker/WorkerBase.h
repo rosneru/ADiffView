@@ -37,6 +37,7 @@ public:
 protected:
   WorkerStartupMsg* m_pStartupMsg;
   struct MsgPort* m_pReplyPort;
+  volatile bool& m_IsRunning;
 
   /**
    * Method to perform the time consuming background work.
@@ -47,7 +48,6 @@ protected:
 private:
   struct Process* m_pBackgrProcess;
   bool m_IsExitRequested;
-  volatile bool& m_IsRunning;
 
   static void startup();
 };

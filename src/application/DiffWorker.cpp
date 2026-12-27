@@ -43,11 +43,17 @@ DiffWorker::~DiffWorker()
 }
 
 
-bool DiffWorker::compare()
+bool DiffWorker::startCompare()
 {
-  m_IsCancelRequested = false;
+  if(m_IsRunning)
+  {
+    return false;
+  }
+
+  // Must be set before closing the windows. Otherwise the application
+  // would exit when there is no window open.
   m_IsExitAllowed = false;
-  m_Progress.Reset();
+  m_IsCancelRequested = false;
 
   //
   // Close FilesWindow, open ProgressWindow etc
@@ -56,6 +62,23 @@ bool DiffWorker::compare()
   m_CmdCloseFilesWindow.Execute(NULL);
   m_DiffWindow.close();
 
+  if(!run())
+  {
+    // Failed to start the process: Let the user try again
+    m_CmdOpenFilesWindow.Execute(NULL);
+    m_ProgressWindow.close();
+
+    m_IsExitAllowed = true;
+    return false;
+  }
+
+  return true;
+}
+
+
+bool DiffWorker::compare()
+{
+  m_Progress.Reset();
 
   //
   // Some basic tests

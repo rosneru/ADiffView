@@ -15,9 +15,9 @@
 WorkerBase::WorkerBase(volatile bool& isRunning)
   : m_pStartupMsg(NULL),
     m_pReplyPort(NULL),
+    m_IsRunning(isRunning),
     m_pBackgrProcess(NULL),
-    m_IsExitRequested(false),
-    m_IsRunning(isRunning)
+    m_IsExitRequested(false)
 {
 }
 
