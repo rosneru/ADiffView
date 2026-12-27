@@ -567,29 +567,30 @@ void DiffWindow::handleIDCMP(const struct IntuiMessage* pMsg)
     {
       if(m_pDocument != NULL)
       {
-        if(m_pDocument->hasLeftFileDateChanged())
+        // Always check both files: each call also updates the remembered
+        // date, so the next activation doesn't ask again.
+        const bool hasLeftChanged = m_pDocument->hasLeftFileDateChanged();
+        const bool hasRightChanged = m_pDocument->hasRightFileDateChanged();
+
+        if(hasLeftChanged || hasRightChanged)
         {
-          MessageBox request(m_pWindow);
-          long result = request.Show("ADiffView",
-                                      "The left file has changed "
-                                      "according to its date stamp."
-                                      "\n\nCompare again?",
-                                     "Yes|No");
-          if(result == 1) // Button 'Yes' pressed
+          const char* pMessage =
+            "The right file has changed according to its date stamp."
+            "\n\nCompare again?";
+
+          if(hasLeftChanged && hasRightChanged)
           {
-            m_ScrollToLineAfterLoad = m_pLeftTextArea->getY();
-            m_CmdCompare.Execute(NULL);
+            pMessage = "Both files have changed according to their date stamps."
+                      "\n\nCompare again?";
           }
-        }
-        else if(m_pDocument->hasRightFileDateChanged())
-        {
+          else if(hasLeftChanged)
+          {
+            pMessage = "The left file has changed according to its date stamp."
+                      "\n\nCompare again?";
+          }
+
           MessageBox request(m_pWindow);
-          long result = request.Show("ADiffView",
-                                      "The right file has changed "
-                                      "according to its date stamp."
-                                      "\n\nCompare again?",
-                                     "Yes|No");
-          if(result == 1) // Button 'Yes' pressed
+          if(request.Show("ADiffView", pMessage, "Yes|No") == 1) // 'Yes'
           {
             m_ScrollToLineAfterLoad = m_pLeftTextArea->getY();
             m_CmdCompare.Execute(NULL);
