@@ -88,6 +88,13 @@ many menu items are added:
   }
 ```
 
+### C++ and RAII
+
+ADiffView is written in C++98, using only a small subset of the STL (`std::string`, `std::vector`, iterators).
+
+For cleaner code and to minimize errors when freeing resources, I decided to use the RAII idiom. Constructors report failures by throwing exceptions, so exceptions must be enabled in the compiler. This came at the cost of increasing the binary size of ADiffView from about 66 KB in version 1.2 to about 240 KB in version 2.0. Still, I prefer this cleaner approach.
+
+
 ## Development environment
 
 ADiffView can be built under Linux with *cmake* and [Bebbo's gcc 6.5
@@ -175,11 +182,12 @@ changes, press *F5* in VSCode
 
 ## Build on Amiga
 
-**NOTE:** *Starting with latest version, ADiffView uses features of the 2022
-released [NDK3.2](https://aminet.net/package/dev/misc/NDK3.2) - and this is not
-working with StormC4. The developers are still working on the NDK and - but
-until it is fixed this chapter isn't true anymore and building is only available
-from Linux with bebbos gcc.*
+**NOTE:** *Starting with version 2.6, ADiffView uses features of the 2022
+released [NDK3.2](https://aminet.net/package/dev/misc/NDK3.2) - and this is
+currently not working with StormC4. The AmigaOS developers are still working on
+the NDK, but until it is fixed the essence of this chapter isn't true anymore.
+So, at the moment building is only possible with Bebbos gcc, see the chapter
+above.*
 
 A project file for StormC4 is included so that the project can also be built on
 the Amiga.
