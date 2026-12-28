@@ -16,8 +16,10 @@ DiffWorker::DiffWorker(std::string& leftFilePath,
                        MsgPort* pProgressPort,
                        bool& isCancelRequested,
                        bool& isExitAllowed,
+                       volatile bool& isCompareRunning,
                        const ADiffViewArgs& args)
-  : m_LeftSrcFilePath(leftFilePath),
+  : WorkerBase(isCompareRunning),
+    m_LeftSrcFilePath(leftFilePath),
     m_RightSrcFilePath(rightFilePath),
     m_Progress(pProgressPort, m_pReplyPort),
     m_DiffWindow(diffWindow),
@@ -41,11 +43,17 @@ DiffWorker::~DiffWorker()
 }
 
 
-bool DiffWorker::compare()
+bool DiffWorker::startCompare()
 {
-  m_IsCancelRequested = false;
+  if(m_IsRunning)
+  {
+    return false;
+  }
+
+  // Must be set before closing the windows. Otherwise the application
+  // would exit when there is no window open.
   m_IsExitAllowed = false;
-  m_Progress.Reset();
+  m_IsCancelRequested = false;
 
   //
   // Close FilesWindow, open ProgressWindow etc
@@ -54,6 +62,23 @@ bool DiffWorker::compare()
   m_CmdCloseFilesWindow.Execute(NULL);
   m_DiffWindow.close();
 
+  if(!run())
+  {
+    // Failed to start the process: Let the user try again
+    m_CmdOpenFilesWindow.Execute(NULL);
+    m_ProgressWindow.close();
+
+    m_IsExitAllowed = true;
+    return false;
+  }
+
+  return true;
+}
+
+
+bool DiffWorker::compare()
+{
+  m_Progress.Reset();
 
   //
   // Some basic tests
@@ -195,4 +220,9 @@ void DiffWorker::doWork()
 DiffDocument* DiffWorker::getDiffDocument()
 {
   return m_pDiffDocument;
+}
+
+unsigned long DiffWorker::getDiffDocumentNumber() const
+{
+  return (m_pDiffDocument == NULL) ? 0 : m_pDiffDocument->getNumber();
 }

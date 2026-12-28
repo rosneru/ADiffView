@@ -28,6 +28,8 @@ CHANGES
   displayed or not (new menu item 'View->Line numbers').
 - Added that the names of the files being compared are also displayed in
   the window title.
+- Fixed a potential deadlock that could occur if files being compared
+  were changed from outside ADiffView.
 
 2.6 (26.06.2024)
 - Fixed a bug that was quietly introduced in yesterday's version 2.5

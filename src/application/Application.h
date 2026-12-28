@@ -67,6 +67,7 @@ private:
   bool m_IsCancelRequested;
   bool m_IsExitRequested;
   bool m_IsExitAllowed;
+  volatile bool m_IsCompareRunning; ///> Set and cleared by m_DiffWorker
   bool m_IsAppWindow;
   bool m_IsAppIcon;
 

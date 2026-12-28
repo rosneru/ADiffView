@@ -22,6 +22,10 @@ void CmdNavigatePrevDiff::Execute(struct Window* pActiveWindow)
     return;
   }
 
+  // Must be done before m_FormerLineId is used below, as that is reset
+  // when the document has changed.
+  applyDocumentChanged();
+
   // Get lineId of next diff block
   long lineId = -1;
   bool hasScrolled = false;

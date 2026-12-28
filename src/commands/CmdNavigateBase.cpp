@@ -15,6 +15,7 @@ CmdNavigateBase::CmdNavigateBase(std::vector<WindowBase*>* pAllWindowsVector,
     m_DiffWindow(diffWindow),
     m_CmdWindowTitleQuickMsg(cmdWindowTitleQuickMsg),
     m_pDiffDocument(NULL),
+    m_DiffDocumentNumber(0),
     m_FormerLineId(-1)
 {
 
@@ -133,10 +134,11 @@ void CmdNavigateBase::signalNoResultFound(const char* pTitleMessage)
 
 void CmdNavigateBase::applyDocumentChanged()
 {
-  if(m_pDiffDocument != m_DiffWorker.getDiffDocument())
+  if(m_DiffDocumentNumber != m_DiffWorker.getDiffDocumentNumber())
   {
     m_FormerLineId = -1;
     m_pDiffDocument = m_DiffWorker.getDiffDocument();
+    m_DiffDocumentNumber = m_DiffWorker.getDiffDocumentNumber();
     if(m_pDiffDocument == NULL)
     {
       return;

@@ -30,7 +30,8 @@ public:
              struct MsgPort* pIdcmpMsgPort,
              MenuBase* pMenu,
              ULONG tabSize,
-             CommandBase& cmdDiff);
+             CommandBase& cmdDiff,
+             const volatile bool& isCompareRunning);
 
   virtual ~DiffWindow();
 
@@ -180,6 +181,7 @@ private:
   ULONG m_TabSize;
   MenuDiffWindow* m_pMenuDiffWindow;
   CommandBase& m_CmdCompare;
+  const volatile bool& m_IsCompareRunning;
 
   DiffWindowRastports* m_pRPorts;
   DiffDocument* m_pDocument;

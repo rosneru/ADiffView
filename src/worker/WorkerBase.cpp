@@ -12,9 +12,10 @@
 #include "WorkerBase.h"
 #include "ProgressMessage.h"
 
-WorkerBase::WorkerBase()
+WorkerBase::WorkerBase(volatile bool& isRunning)
   : m_pStartupMsg(NULL),
     m_pReplyPort(NULL),
+    m_IsRunning(isRunning),
     m_pBackgrProcess(NULL),
     m_IsExitRequested(false)
 {
@@ -33,11 +34,20 @@ WorkerBase::~WorkerBase()
 
 bool WorkerBase::run()
 {
+  if (m_IsRunning)
+  {
+    // Only one background process at a time
+    return false;
+  }
+
   if (m_pStartupMsg != NULL)
   {
     FreeVec(m_pStartupMsg);
     m_pStartupMsg = NULL;
   }
+
+  // Must be set before the process starts, not by the process itself
+  m_IsRunning = true;
 
   // Create the background process
   m_pBackgrProcess = CreateNewProcTags(NP_Name, (ULONG)"WorkerBase",
@@ -48,6 +58,7 @@ bool WorkerBase::run()
   if (m_pBackgrProcess == NULL)
   {
     // Failed to create process
+    m_IsRunning = false;
     return false;
   }
 
@@ -57,6 +68,7 @@ bool WorkerBase::run()
   if (m_pStartupMsg == NULL)
   {
     // Failed to alloc memory for process startup msg
+    m_IsRunning = false;
     return false;
   }
 
@@ -93,6 +105,7 @@ void WorkerBase::startup()
   if ((pStartupMsg->that->m_pReplyPort = CreateMsgPort()) == NULL)
   {
     // Failed to create message port
+    pStartupMsg->that->m_IsRunning = false;
     return;
   }
 
@@ -100,4 +113,7 @@ void WorkerBase::startup()
 
   DeleteMsgPort(pStartupMsg->that->m_pReplyPort);
   pStartupMsg->that->m_pReplyPort = NULL;
+
+  // Must be the last access: from now on run() may free pStartupMsg
+  pStartupMsg->that->m_IsRunning = false;
 }

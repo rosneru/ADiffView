@@ -13,12 +13,15 @@
 TextFinder::TextFinder(DiffWorker& diffWorker,
                        DiffWindow& diffWindow,
                        unsigned long tabSize,
-                       CmdWindowTitleQuickMsg& cmdWindowTitleQuickMsg)
+                       CmdWindowTitleQuickMsg& cmdWindowTitleQuickMsg,
+                       const volatile bool& isCompareRunning)
   : m_DiffWorker(diffWorker),
     m_DiffWindow(diffWindow),
     m_TabSize(tabSize),
     m_CmdWindowTitleQuickMsg(cmdWindowTitleQuickMsg),
+    m_IsCompareRunning(isCompareRunning),
     m_pDiffDocument(NULL),
+    m_DiffDocumentNumber(0),
     m_pSearchEngine(NULL),
     m_pNewSearchEngine(NULL),
     m_pFormerResult(NULL)
@@ -83,6 +86,11 @@ void TextFinder::markAllResults()
 
 bool TextFinder::displayFirstResult(bool doSignalIfNoResultFound)
 {
+  if(m_IsCompareRunning || !m_DiffWindow.isOpen())
+  {
+    return false;
+  }
+
   if((m_pSearchEngine == NULL) && (m_pNewSearchEngine == NULL))
   {
     return false;
@@ -147,6 +155,11 @@ bool TextFinder::displayFirstResult(bool doSignalIfNoResultFound)
 
 bool TextFinder::displayLastResult(bool doSignalIfNoResultFound)
 {
+  if(m_IsCompareRunning || !m_DiffWindow.isOpen())
+  {
+    return false;
+  }
+
   if((m_pSearchEngine == NULL) && (m_pNewSearchEngine == NULL))
   {
     return false;
@@ -214,6 +227,11 @@ bool TextFinder::displayLastResult(bool doSignalIfNoResultFound)
 bool TextFinder::displayNextResult(bool doSignalIfNoResultFound,
                                    bool dontSkipCurrentPage)
 {
+  if(m_IsCompareRunning || !m_DiffWindow.isOpen())
+  {
+    return false;
+  }
+
   if((m_pSearchEngine == NULL) && (m_pNewSearchEngine == NULL))
   {
     return false;
@@ -282,6 +300,11 @@ bool TextFinder::displayNextResult(bool doSignalIfNoResultFound,
 
 bool TextFinder::displayPrevResult(bool doSignalIfNoResultFound)
 {
+  if(m_IsCompareRunning || !m_DiffWindow.isOpen())
+  {
+    return false;
+  }
+
   if((m_pSearchEngine == NULL) && (m_pNewSearchEngine == NULL))
   {
     return false;
@@ -350,7 +373,7 @@ bool TextFinder::displayPrevResult(bool doSignalIfNoResultFound)
 
 bool TextFinder::isFormerResultDisplayed() const
 {
-  return m_pFormerResult != NULL;
+  return !m_IsCompareRunning && (m_pFormerResult != NULL);
 }
 
 
@@ -361,12 +384,24 @@ void TextFinder::applyDocumentChanged()
     return;
   }
 
-  // Meanwhile the user 'opened' another diff document
-  if(m_pSearchEngine != NULL)
+  // Meanwhile the user 'opened' another diff document,
+  // so the search must be repeated. If there is already a new search
+  // engine (not applied yet) it has the latest search parameters.
+  DiffFileSearchEngine* pFormerEngine = m_pNewSearchEngine;
+  if(pFormerEngine == NULL)
   {
-    m_pNewSearchEngine = createNewSearchEngine(m_pSearchEngine->getSearchString().c_str(),
-                                                m_pSearchEngine->isCaseIgnored(),
-                                                m_pSearchEngine->getLocation());
+    pFormerEngine = m_pSearchEngine;
+  }
+
+  if(pFormerEngine != NULL)
+  {
+    DiffFileSearchEngine* pTmpSearchEngine = NULL;
+    pTmpSearchEngine = createNewSearchEngine(pFormerEngine->getSearchString().c_str(),
+                                             pFormerEngine->isCaseIgnored(),
+                                             pFormerEngine->getLocation());
+
+    delete m_pNewSearchEngine;
+    m_pNewSearchEngine = pTmpSearchEngine;
   }
 }
 
@@ -480,6 +515,7 @@ DiffFileSearchEngine* TextFinder::createNewSearchEngine(const char* pSearchText,
 
   // Get current document
   m_pDiffDocument = m_DiffWorker.getDiffDocument();
+  m_DiffDocumentNumber = m_DiffWorker.getDiffDocumentNumber();
   if(m_pDiffDocument == NULL)
   {
     return NULL;
@@ -512,6 +548,11 @@ const char* TextFinder::getSearchText() const
 
 void TextFinder::setSearchText(const char* pSearchText)
 {
+  if(m_IsCompareRunning)
+  {
+    return;
+  }
+
   if(m_pNewSearchEngine != NULL)
   {
     if(m_pNewSearchEngine->getSearchString() == pSearchText)
@@ -569,6 +610,11 @@ bool TextFinder::isCaseIgnored() const
 
 void TextFinder::setCaseIgnored(bool isCaseIgnored)
 {
+  if(m_IsCompareRunning)
+  {
+    return;
+  }
+
   if(m_pNewSearchEngine != NULL)
   {
     if(m_pNewSearchEngine->isCaseIgnored() == isCaseIgnored)
@@ -626,6 +672,11 @@ SearchLocation TextFinder::getLocation() const
 
 void TextFinder::setLocation(SearchLocation location)
 {
+  if(m_IsCompareRunning)
+  {
+    return;
+  }
+
   if(m_pNewSearchEngine != NULL)
   {
     if(m_pNewSearchEngine->getLocation() == location)
@@ -672,6 +723,5 @@ void TextFinder::setLocation(SearchLocation location)
 
 bool TextFinder::hasDiffDocumentChanged() const
 {
-  const DiffDocument* pWorkerDiffDoc = m_DiffWorker.getDiffDocument();
-  return m_pDiffDocument != pWorkerDiffDoc;
+  return m_DiffDocumentNumber != m_DiffWorker.getDiffDocumentNumber();
 }

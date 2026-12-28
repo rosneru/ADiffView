@@ -450,6 +450,11 @@ void SearchWindow::find()
   // have been set in TextFinder.
   m_TextFinder.setSearchText(pTextToFind);
 
+  // Also apply the options again: changes made while a compare was
+  // running have been ignored by TextFinder.
+  applyChangedLocation();
+  applyChangedCase();
+
   // Jump to the next result and close the search window. 
   // (Or just close the search window if no next result exists but the 
   //  current search result still is displayed)
@@ -479,6 +484,11 @@ void SearchWindow::findFromStart()
   // already set in  TextFinder.
   m_TextFinder.setSearchText(pTextToFind);
 
+  // Also apply the options again: changes made while a compare was
+  // running have been ignored by TextFinder.
+  applyChangedLocation();
+  applyChangedCase();
+
   // Jump to the result
   if(m_TextFinder.displayFirstResult() == true)
   {
@@ -498,6 +508,11 @@ void SearchWindow::findBackwards()
   // the search if pTextToFind differs from the text which (maybe) is
   // already set in  TextFinder.
   m_TextFinder.setSearchText(pTextToFind);
+
+  // Also apply the options again: changes made while a compare was
+  // running have been ignored by TextFinder.
+  applyChangedLocation();
+  applyChangedCase();
 
   // Jump to the result
   if(m_TextFinder.displayLastResult() == true)

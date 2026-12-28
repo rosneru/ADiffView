@@ -38,6 +38,13 @@ public:
   virtual ~DiffDocument();
 
   /**
+   * Returns the unique number (> 0) of this document. Use this to detect if
+   * the document has changed: a new document can be created at the same
+   * memory address as the deleted one.
+   */
+  unsigned long getNumber() const;
+
+  /**
    * Start comparing pLeftFilePath and pRightFilePath
    */
   bool startCompare();
@@ -81,6 +88,9 @@ public:
   bool hasRightFileDateChanged();
 
 private:
+  static unsigned long m_LastNumber;
+
+  const unsigned long m_Number;
   std::string m_LeftFileName;
   std::string m_RightFileName;
   MemoryPool m_Pool; // Ensure the pool is created before the DiffFiles

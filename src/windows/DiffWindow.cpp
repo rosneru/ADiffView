@@ -32,12 +32,14 @@ DiffWindow::DiffWindow(ScreenBase& screen,
                        struct MsgPort* pIdcmpMsgPort,
                        MenuBase* pMenu,
                        ULONG tabSize,
-                       CommandBase& cmdDiff)
+                       CommandBase& cmdDiff,
+                       const volatile bool& isCompareRunning)
   : ScrollbarWindow(screen, pIdcmpMsgPort, pMenu),
     m_Pens(pens),
     m_TabSize(tabSize),
     m_pMenuDiffWindow((MenuDiffWindow*)pMenu),
     m_CmdCompare(cmdDiff),
+    m_IsCompareRunning(isCompareRunning),
     m_pRPorts(NULL),
     m_pDocument(NULL),
     m_EmptyChar('\0'),
@@ -565,31 +567,34 @@ void DiffWindow::handleIDCMP(const struct IntuiMessage* pMsg)
   {
     case IDCMP_ACTIVEWINDOW:
     {
-      if(m_pDocument != NULL)
+      // While a compare is running the worker deletes and re-creates the
+      // document, so it must not be accessed here.
+      if(!m_IsCompareRunning && m_pDocument != NULL)
       {
-        if(m_pDocument->hasLeftFileDateChanged())
+        // Always check both files: each call also updates the remembered
+        // date, so the next activation doesn't ask again.
+        const bool hasLeftChanged = m_pDocument->hasLeftFileDateChanged();
+        const bool hasRightChanged = m_pDocument->hasRightFileDateChanged();
+
+        if(hasLeftChanged || hasRightChanged)
         {
-          MessageBox request(m_pWindow);
-          long result = request.Show("ADiffView",
-                                      "The left file has changed "
-                                      "according to its date stamp."
-                                      "\n\nCompare again?",
-                                     "Yes|No");
-          if(result == 1) // Button 'Yes' pressed
+          const char* pMessage =
+            "The right file has changed according to its date stamp."
+            "\n\nCompare again?";
+
+          if(hasLeftChanged && hasRightChanged)
           {
-            m_ScrollToLineAfterLoad = m_pLeftTextArea->getY();
-            m_CmdCompare.Execute(NULL);
+            pMessage = "Both files have changed according to their date stamps."
+                      "\n\nCompare again?";
           }
-        }
-        else if(m_pDocument->hasRightFileDateChanged())
-        {
+          else if(hasLeftChanged)
+          {
+            pMessage = "The left file has changed according to its date stamp."
+                      "\n\nCompare again?";
+          }
+
           MessageBox request(m_pWindow);
-          long result = request.Show("ADiffView",
-                                      "The right file has changed "
-                                      "according to its date stamp."
-                                      "\n\nCompare again?",
-                                     "Yes|No");
-          if(result == 1) // Button 'Yes' pressed
+          if(request.Show("ADiffView", pMessage, "Yes|No") == 1) // 'Yes'
           {
             m_ScrollToLineAfterLoad = m_pLeftTextArea->getY();
             m_CmdCompare.Execute(NULL);

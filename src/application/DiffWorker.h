@@ -36,22 +36,29 @@ public:
              MsgPort* pProgressPort,
              bool& isCancelRequested,
              bool& isExitAllowed,
+             volatile bool& isCompareRunning,
              const ADiffViewArgs& args);
 
   virtual ~DiffWorker();
 
   /**
-   * Performs the diff using LeftFilePath and RightFilePath as input
-   * files. After the the diff is successfully created, the resulting
-   * diff can be retrieved using LeftFileDiff and RightFileDiff in
-   * the host application.
+   * Opens the ProgressWindow, closes the other windows and then starts
+   * the compare as background process. Must be called from the UI task:
+   * so no more events are handled for the DiffWindow when the worker
+   * deletes the old document.
    *
    * @returns
-   * When successful: true; false else.
+   * false if a compare is already running or if the background process
+   * could not be started.
    */
-  bool compare();
+  bool startCompare();
 
   DiffDocument* getDiffDocument();
+
+  /**
+   * Returns the number of the current DiffDocument or 0 if there is none.
+   */
+  unsigned long getDiffDocumentNumber() const;
 
 private:
   std::string& m_LeftSrcFilePath;
@@ -68,6 +75,19 @@ private:
   const ADiffViewArgs& m_Args;
 
   DiffDocument* m_pDiffDocument;
+
+  /**
+   * Performs the diff using LeftFilePath and RightFilePath as input
+   * files. After the the diff is successfully created, the resulting
+   * diff can be retrieved using LeftFileDiff and RightFileDiff in
+   * the host application.
+   *
+   * Runs in the background process, see startCompare().
+   *
+   * @returns
+   * When successful: true; false else.
+   */
+  bool compare();
 
   /**
    * @implements abstract method from WorkerBase.

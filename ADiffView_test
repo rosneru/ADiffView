@@ -1,0 +1,2 @@
+ADiffView_gcc EDITOR=SYS:Tools/TextEdit EDITORONPUBSCREEN PUBSCREEN=Workbench testfiles/23_RealLifeApp-left.cs testfiles/23_RealLifeApp-right.cs
+
